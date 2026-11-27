@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Neon Vault — Casino Memory | Pipy Games</title>
+  <meta name="description" content="A neon-noir casino card-memory game. Match A-to-K pairs across twelve rooftop tables, build Heat, bank the Golden Ace and out-deal Madame Volt. Free in your browser.">
+  <meta name="keywords" content="casino memory game, card matching game, neon card game, memory game online, A to K cards, casino mini game, brain game, free browser game, Pipy Games, Neon Vault">
+  <meta name="author" content="Pipy Games">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://pipygames.com/games/neon-vault/">
+  <meta name="theme-color" content="#08051a">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pipy Games">
+  <meta property="og:title" content="Neon Vault — Casino Memory">
+  <meta property="og:description" content="Match the deck. Crack the vault. Own the night. A free neon-noir card-memory game across twelve casino tables.">
+  <meta property="og:url" content="https://pipygames.com/games/neon-vault/">
+  <meta property="og:image" content="https://pipygames.com/games/neon-vault/assets/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Neon Vault casino table at night">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@pipygames">
+  <meta name="twitter:creator" content="@pipygames">
+  <meta name="twitter:title" content="Neon Vault — Casino Memory">
+  <meta name="twitter:description" content="Match the deck. Crack the vault. Own the night. A free neon-noir card-memory game by Pipy Games.">
+  <meta name="twitter:image" content="https://pipygames.com/games/neon-vault/assets/images/og.jpg">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="assets/images/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" as="image" href="assets/images/hero-960.webp" media="(max-width: 900px)">
+  <link rel="preload" as="image" href="assets/images/hero.webp" media="(min-width: 901px)">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./lib/three.module.js"
+      }
+    }
+  </script>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Neon Vault — Casino Memory",
+      "url": "https://pipygames.com/games/neon-vault/",
+      "image": "https://pipygames.com/games/neon-vault/assets/images/og.jpg",
+      "description": "A neon-noir casino card-memory game. Match A-to-K pairs across twelve rooftop tables, build Heat, bank the Golden Ace and out-deal Madame Volt.",
+      "genre": ["Card Game", "Memory", "Casual", "Puzzle"],
+      "gamePlatform": ["Web browser", "Mobile web"],
+      "applicationCategory": "Game",
+      "operatingSystem": "Any",
+      "inLanguage": ["en", "zh-CN"],
+      "isAccessibleForFree": true,
+      "author": { "@type": "Organization", "name": "Pipy Games", "url": "https://pipygames.com" },
+      "publisher": { "@type": "Organization", "name": "Pipy Games", "url": "https://pipygames.com" },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    }
+  </script>
+</head>
+<body>
+  <div class="app" id="app">
+    <canvas class="ambient" id="ambient" aria-hidden="true"></canvas>
+    <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+
+    <!-- Opening vault ----------------------------------------------------->
+    <div class="loader" id="loader" role="status" aria-live="polite">
+      <div class="loader__art" id="loaderArt"></div>
+      <div class="loader__grain" aria-hidden="true"></div>
+      <div class="loader__vignette" aria-hidden="true"></div>
+      <div class="loader__inner">
+        <p class="loader__brand" data-i18n="loader.brandLine"></p>
+        <div class="loader__dial" id="loaderDial">
+          <span class="loader__halo" aria-hidden="true"></span>
+          <span class="loader__ticks" aria-hidden="true"></span>
+          <span class="loader__rotor loader__rotor--a" aria-hidden="true"></span>
+          <span class="loader__rotor loader__rotor--b" aria-hidden="true"></span>
+          <svg class="loader__ring" viewBox="0 0 240 240" aria-hidden="true">
+            <circle class="loader__track" cx="120" cy="120" r="104"></circle>
+            <circle class="loader__progress" id="loaderProgress" cx="120" cy="120" r="104" pathLength="100" transform="rotate(-90 120 120)"></circle>
+          </svg>
+          <span class="loader__core" aria-hidden="true">
+            <svg viewBox="0 0 100 100">
+              <path d="M50 9 C 60 28 78 39 78 56 C 78 68 69 76 58 76 C 54 76 51 74 50 71 C 49 74 46 76 42 76 C 31 76 22 68 22 56 C 22 39 40 28 50 9 Z" fill="url(#loaderGold)"></path>
+              <path d="M43 72 C 40 82 36 88 30 94 L 70 94 C 64 88 60 82 57 72 Z" fill="url(#loaderGold)"></path>
+              <defs>
+                <linearGradient id="loaderGold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#fff3c9"></stop>
+                  <stop offset=".45" stop-color="#d9a957"></stop>
+                  <stop offset="1" stop-color="#8a5f22"></stop>
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span class="loader__pct" id="loaderPct">0%</span>
+        </div>
+        <h1 class="loader__name">NEON <span>VAULT</span></h1>
+        <p class="loader__status" id="loaderStatus" data-i18n="loader.line1"></p>
+        <div class="loader__steps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <p class="loader__tip" data-i18n="loader.tip"></p>
+        <button type="button" class="loader__skip" id="loaderSkip" data-i18n="loader.skip"></button>
+      </div>
+      <div class="loader__door loader__door--left" aria-hidden="true"></div>
+      <div class="loader__door loader__door--right" aria-hidden="true"></div>
+    </div>
+
+    <!-- Domain notice ----------------------------------------------------->
+    <section class="domain" id="domainScreen" hidden>
+      <div class="domain__art" id="domainArt"></div>
+      <div class="domain__wash"></div>
+      <div class="domain__card">
+        <span class="domain__dial" aria-hidden="true"></span>
+        <p class="eyebrow">PIPY GAMES</p>
+        <h1 data-i18n="domain.title"></h1>
+        <p data-i18n="domain.body"></p>
+        <p class="domain__count" id="domainCount"></p>
+        <a class="btn btn--gold" href="https://pipygames.com/games/neon-vault/" rel="noopener">
+          <span data-i18n="app.enter"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Shell ------------------------------------------------------------->
+    <div class="shell" id="shell" hidden>
+      <header class="topbar" id="topbar">
+        <button type="button" class="icon-btn topbar__back" id="navBack" aria-label="Back" data-i18n-aria="aria.back" hidden>
+          <span data-icon="back"></span>
+        </button>
+        <div class="topbar__brand">
+          <span class="topbar__mark" aria-hidden="true"><span data-icon="dial"></span></span>
+          <span class="topbar__title" id="topTitle">NEON VAULT</span>
+        </div>
+        <div class="topbar__actions">
+          <button type="button" class="icon-btn" id="btnMusic" aria-label="Toggle music" data-i18n-aria="aria.music" data-i18n-title="aria.music"><span data-icon="music"></span></button>
+          <button type="button" class="icon-btn" id="btnSound" aria-label="Toggle sound" data-i18n-aria="aria.sound" data-i18n-title="aria.sound"><span data-icon="sound"></span></button>
+          <button type="button" class="icon-btn" id="btnShareTop" aria-label="Share" data-i18n-aria="aria.share" data-i18n-title="aria.share"><span data-icon="share"></span></button>
+          <button type="button" class="icon-btn" id="btnSettings" aria-label="Settings" data-i18n-aria="settings.title" data-i18n-title="settings.title"><span data-icon="gear"></span></button>
+        </div>
+      </header>
+
+      <!-- Menu ----------------------------------------------------------->
+      <main class="screen screen--menu is-active" id="screenMenu">
+        <div class="screen__art" id="menuArt"></div>
+        <div class="screen__wash"></div>
+        <div class="menu">
+          <div class="menu__main">
+            <img class="menu__logo" id="menuLogo" alt="Neon Vault">
+            <p class="menu__eyebrow"><span></span><b data-i18n="app.subtitle"></b><span></span></p>
+            <h2 class="menu__tagline" data-i18n="app.tagline"></h2>
+            <div class="menu__stats">
+              <div class="menu__stat"><span data-i18n="menu.best"></span><strong id="menuBest">$0</strong></div>
+              <div class="menu__stat"><span data-i18n="menu.progressLabel"></span><strong id="menuProgress">0 / 12</strong></div>
+            </div>
+            <div class="menu__cta">
+              <button type="button" class="btn btn--gold btn--hero" id="btnContinue">
+                <span class="btn__icon" data-icon="play"></span>
+                <span class="btn__stack"><strong id="continueLabel" data-i18n="app.enter"></strong><small id="continueMeta" data-i18n="app.enterHint"></small></span>
+                <span class="btn__arrow" data-icon="arrow"></span>
+              </button>
+              <div class="menu__subactions">
+                <button type="button" class="btn btn--ghost" id="btnLevels"><span data-icon="cards"></span><span data-i18n="menu.levels"></span></button>
+                <button type="button" class="btn btn--ghost" id="btnHow"><span data-icon="spark"></span><span data-i18n="menu.howto"></span></button>
+                <button type="button" class="btn btn--ghost" id="btnShareMenu"><span data-icon="share"></span><span data-i18n="menu.share"></span></button>
+              </div>
+            </div>
+            <p class="menu__footnote" data-i18n="menu.footnote"></p>
+          </div>
+          <aside class="menu__side">
+            <button type="button" class="menu-table" id="menuTableCard">
+              <span class="menu-table__art" id="menuCardArt"></span>
+              <span class="menu-table__veil"></span>
+              <span class="menu-table__body">
+                <span class="eyebrow" data-i18n="menu.daily"></span>
+                <strong id="menuCardName"></strong>
+                <small id="menuCardSub"></small>
+                <span class="menu-table__meta" id="menuCardMeta"></span>
+              </span>
+              <span class="menu-table__go" data-icon="arrow"></span>
+            </button>
+            <figure class="menu-guide">
+              <img id="menuGuide" alt="Vee, the house dealer">
+              <figcaption>
+                <span class="menu-guide__name">VEE</span>
+                <span class="menu-guide__quote" id="menuGuideQuote"></span>
+              </figcaption>
+            </figure>
+          </aside>
+        </div>
+        <footer class="menu__footer">
+          <span data-i18n="app.footer"></span>
+          <span class="menu__dot">·</span>
+          <button type="button" class="text-link" id="btnPipy">pipygames.com</button>
+          <span class="menu__dot">·</span>
+          <span data-i18n="app.disclaimer"></span>
+        </footer>
+      </main>
+
+      <!-- Floor ---------------------------------------------------------->
+      <main class="screen screen--levels" id="screenLevels" hidden>
+        <div class="screen__art" id="levelsArt"></div>
+        <div class="screen__wash"></div>
+        <div class="floor">
+          <header class="floor__head">
+            <div class="floor__intro">
+              <p class="eyebrow">PIPY GAMES · 12 TABLES</p>
+              <h2 data-i18n="levels.title"></h2>
+              <p data-i18n="levels.subtitle"></p>
+            </div>
+            <div class="floor__meter">
+              <span id="levelsProgress" data-i18n="levels.progress"></span>
+              <div class="bar"><i id="levelsBar"></i></div>
+            </div>
+          </header>
+          <div class="level-grid" id="levelGrid"></div>
+          <footer class="floor__foot"><span data-icon="star"></span><span data-i18n="levels.note"></span></footer>
+        </div>
+      </main>
+
+      <!-- Game ----------------------------------------------------------->
+      <main class="screen screen--game" id="screenGame" hidden>
+        <div class="screen__art" id="gameScene"></div>
+        <div class="game__wash"></div>
+        <div class="game">
+          <div class="game__hud">
+            <div class="hud-panel hud-panel--table">
+              <span class="hud-label" id="hudTableEyebrow">TABLE I</span>
+              <strong class="hud-table" id="hudTableName"></strong>
+            </div>
+            <div class="hud-panel hud-panel--money">
+              <span class="hud-label" data-i18n="hud.balance"></span>
+              <strong id="hudBank">$0</strong>
+            </div>
+            <div class="hud-panel hud-panel--clock" id="clockPanel">
+              <span class="clock-ring">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <circle class="clock-ring__track" cx="32" cy="32" r="27"></circle>
+                  <circle class="clock-ring__arc" id="clockArc" cx="32" cy="32" r="27" pathLength="100" transform="rotate(-90 32 32)"></circle>
+                </svg>
+                <strong id="hudClock">00:50</strong>
+              </span>
+              <span class="hud-label" data-i18n="hud.time"></span>
+              <small class="hud-sub" id="clockHint"></small>
+            </div>
+            <div class="hud-panel hud-panel--turns" id="turnsPanel">
+              <span class="hud-label" data-i18n="hud.turns"></span>
+              <strong id="hudTurns">0</strong>
+              <small class="hud-sub" id="turnsHint"></small>
+            </div>
+            <div class="hud-panel hud-panel--heat" id="heatPanel">
+              <span class="hud-label" data-i18n="hud.streak"></span>
+              <strong id="hudHeat">x1</strong>
+            </div>
+            <div class="hud-panel hud-panel--pairs">
+              <span class="hud-label" id="pairsLabel" data-i18n="hud.pairsLabel"></span>
+              <strong id="hudPairs">0/4</strong>
+              <span class="hud-mini"><i id="hudPairsBar"></i></span>
+            </div>
+          </div>
+          <div class="game__side">
+            <button type="button" class="pill-btn" id="btnHint" aria-label="Peek" data-i18n-aria="aria.hint" data-i18n-title="hud.hintTitle">
+              <span data-icon="eye"></span><span class="pill-btn__count" id="hudHint">3</span>
+            </button>
+            <button type="button" class="icon-btn icon-btn--pause" id="btnPause" aria-label="Pause" data-i18n-aria="aria.pause" data-i18n-title="hud.pauseTitle">
+              <span data-icon="pause"></span>
+            </button>
+          </div>
+
+          <div class="boss-dock" id="bossDock" hidden>
+            <span class="boss-dock__frame"><img id="bossPortrait" alt=""></span>
+            <div class="boss-dock__body">
+              <div class="boss-dock__head">
+                <strong data-i18n="boss.name"></strong>
+                <span class="boss-dock__state" id="bossState" data-i18n="hud.boss"></span>
+              </div>
+              <div class="boss-meter"><i id="bossMeter"></i></div>
+              <span class="boss-dock__pairs" id="bossPairs"></span>
+            </div>
+            <span class="boss-dock__bolt" aria-hidden="true"></span>
+          </div>
+          <div class="boss-taunt" id="bossTaunt" hidden role="status"></div>
+
+          <section class="table-stage">
+            <div class="table-rim">
+              <div class="table-felt">
+                <div class="felt-seam felt-seam--top" aria-hidden="true"></div>
+                <div class="board" id="board" role="grid" aria-label="Card table" data-i18n-aria="aria.board"></div>
+                <div class="blackout" id="blackout" aria-hidden="true"></div>
+                <div class="table-brand" aria-hidden="true"><span>NEON VAULT</span></div>
+                <div class="table-spot" aria-hidden="true"></div>
+              </div>
+            </div>
+          </section>
+
+          <div class="game__bottom">
+            <div class="game__badges" id="gameBadges"></div>
+            <div class="game__message" id="gameMessage" aria-live="polite"></div>
+            <div class="game__progress">
+              <span class="bar bar--wide"><i id="gameProgress"></i></span>
+              <span class="game__progress-label" id="gameProgressLabel"></span>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Tutorial ---------------------------------------------------------->
+    <div class="tutorial" id="tutorial" hidden></div>
+
+    <!-- Share ------------------------------------------------------------->
+    <section class="share-panel" id="sharePanel" hidden></section>
+
+    <!-- Modal + toast ----------------------------------------------------->
+    <div class="modal-host" id="modalHost" hidden>
+      <div class="modal-host__scrim" id="modalScrim"></div>
+      <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+    </div>
+    <div class="toasts" id="toastRegion" aria-live="polite" aria-atomic="false"></div>
+
+    <noscript><div class="noscript">Neon Vault needs JavaScript enabled to deal the cards.</div></noscript>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

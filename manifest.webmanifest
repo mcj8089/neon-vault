@@ -1,0 +1,43 @@
+{
+  "name": "Neon Vault — Casino Memory",
+  "short_name": "Neon Vault",
+  "description": "A neon-noir casino card-memory game. Match A-to-K pairs, build Heat and out-deal Madame Volt.",
+  "id": "/games/neon-vault/",
+  "start_url": "/games/neon-vault/",
+  "scope": "/games/neon-vault/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#08051a",
+  "theme_color": "#08051a",
+  "categories": ["games", "entertainment"],
+  "lang": "en",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "assets/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "assets/images/og.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg",
+      "form_factor": "wide"
+    }
+  ]
+}
